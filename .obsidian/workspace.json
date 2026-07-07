@@ -1,0 +1,222 @@
+{
+  "main": {
+    "id": "992e4d082ca256d8",
+    "type": "split",
+    "children": [
+      {
+        "id": "06194c62d1aa251b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9b2b0107424dd6f4",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2d2599b352b02810",
+    "type": "split",
+    "children": [
+      {
+        "id": "6783c05426869967",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1986dc75bf746c52",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": true
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "658ca77c763d1569",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "07738565183742a4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "a184e595938d94cd",
+    "type": "split",
+    "children": [
+      {
+        "id": "e2a3b66418eff875",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "869e846372b973b2",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "7fc5fe8a160027a2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "82fb5c6c869a36f9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "de28168bce450edf",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "786d7d3061702dff",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "9b2b0107424dd6f4",
+  "lastOpenFiles": [
+    "Chatbot_result.png",
+    "image-1.png",
+    "Graphview.png",
+    "image.png",
+    "Untitled.md",
+    "Untitled.base",
+    "2026-06-19.md",
+    "Untitled",
+    "wiki/concepts/advanced-fine-tuning.md",
+    "wiki/index.md",
+    "wiki/concepts/các-khái-niệm-giáo-dịch.md",
+    "wiki/concepts/ai_agent_frameworks.md",
+    "wiki/concepts/llm-wiki.md",
+    "subjects/học-sinh-giáo.md",
+    "subjects",
+    "raw_done/Text/ch04_advanced.txt",
+    "wiki/concepts/advanced-retrieval.txt",
+    "wiki/concepts/advanced-reasoning-patterns.md",
+    "raw_done/Text/ch03_frameworks.txt",
+    "wiki/concepts/ai-frameworks.md",
+    "raw_done/Text/ch02_foundations.txt",
+    "wiki/skills/llm-wiki.md",
+    "wiki/skills",
+    "wiki/concepts/ai-agent-prompts.md",
+    "raw_done/Text/ch01_introduction.txt",
+    "raw_done/Text",
+    "wiki/concepts/ai-agent.md",
+    "wiki/concepts/prompt-engineering.md",
+    "wiki/concepts/nghị-sức-hộ-i-a.md",
+    "wiki/concepts/artificial-intelligence.md",
+    "wiki/concepts/introduction.md",
+    "wiki/concepts/Tên-Khái-Niệm.md",
+    "concepts/Danh-Sách-Toan.md",
+    "wiki/concepts/concepts/Danh-Sách-Toan.md",
+    "wiki/concepts/Machine_Learning.md",
+    "wiki/concepts/Retriever-Metrics.md",
+    "wiki/log.md",
+    "wiki/concepts/ai-agent-text-to-sql.md",
+    "concepts/Các Khái Niệm Cụ Thứ Gia Tính.md",
+    "Untitled.canvas"
+  ]
+}
