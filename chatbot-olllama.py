@@ -1,31 +1,20 @@
-import os
-import sys
+"""
+LLM Wiki Chat Pipeline
+Mảnh ghép thứ 2: Chat với Não bộ số 2 dựa trên dữ liệu đã ingest
+"""
+
+import ollama
 from pathlib import Path
-from dotenv import load_dotenv
-from google import genai
-from google.genai import errors
+import sys
 
-# 1. Tải biến môi trường từ file .env
-load_dotenv()
-
-# Lấy API Key
-API_KEY = os.getenv("GEMINI_API_KEY")
-if not API_KEY:
-    print("Lỗi: Không tìm thấy GEMINI_API_KEY. Hãy tạo file .env và thêm key vào nhé!")
-    sys.exit(1)
-
-# Khởi tạo client của Gemini
-client = genai.Client(api_key=API_KEY)
-
-# Sử dụng model nhanh và tiết kiệm
-MODEL = "gemini-2.0-flash-lite"
 WIKI_DIR = Path("wiki")
+MODEL = "llama3.2"
 
 def load_knowledge_base() -> dict:
     """Tải toàn bộ nội dung wiki vào bộ nhớ."""
     knowledge = {}
     if not WIKI_DIR.exists():
-        print(f"Không tìm thấy thư mục {WIKI_DIR}. Hãy chạy ingest.py trước.")
+        print(f"❌ Không tìm thấy thư mục {WIKI_DIR}. Hãy chạy ingest.py trước.")
         sys.exit(1)
         
     for file_path in WIKI_DIR.rglob("*.md"):
@@ -37,8 +26,12 @@ def load_knowledge_base() -> dict:
     return knowledge
 
 def search_relevant_pages(query: str, knowledge: dict, top_k: int = 3) -> list:
-    """Thuật toán tìm kiếm đếm từ khóa đơn giản"""
-    words = [w.lower() for w in query.split() if len(w) > 2]
+    """
+    Thuật toán tìm kiếm đơn giản: 
+    Đếm số từ khóa trong câu hỏi xuất hiện trong các bài wiki.
+    (Trong hệ thống thực tế lớn hơn, người ta sẽ dùng Vector Database như ChromaDB)
+    """
+    words = [w.lower() for w in query.split() if len(w) > 2] # Bỏ qua từ quá ngắn
     scores = {}
     
     for filename, content in knowledge.items():
@@ -46,8 +39,10 @@ def search_relevant_pages(query: str, knowledge: dict, top_k: int = 3) -> list:
         if score > 0:
             scores[filename] = score
             
+    # Sắp xếp bài viết có điểm cao nhất lên đầu
     sorted_files = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     
+    # Trả về nội dung của top_k bài viết liên quan nhất
     results = []
     for filename, _ in sorted_files[:top_k]:
         results.append(f"--- BÀI VIẾT: {filename} ---\n{knowledge[filename]}\n")
@@ -55,14 +50,15 @@ def search_relevant_pages(query: str, knowledge: dict, top_k: int = 3) -> list:
     return results
 
 def main():
-    print("KHỞI ĐỘNG NÃO BỘ SỐ 2")
+    print("🧠 KHỞI ĐỘNG NÃO BỘ SỐ 2...")
     knowledge = load_knowledge_base()
-    print(f"Đã nạp {len(knowledge)} bài viết vào bộ nhớ.")
-    print("Gõ 'exit' hoặc 'quit' để thoát.\n")
+    print(f"✅ Đã nạp {len(knowledge)} bài viết vào bộ nhớ.")
+    print("💡 Gõ 'exit' hoặc 'quit' để thoát.\n")
+    print("-" * 50)
 
     while True:
         try:
-            user_input = input("\nUser: ")
+            user_input = input("\n🧑 Bạn: ")
             if user_input.lower() in ['exit', 'quit']:
                 print("Tạm biệt!")
                 break
@@ -75,9 +71,9 @@ def main():
             context = ""
             if relevant_docs:
                 context = "\n".join(relevant_docs)
-                print(f"Đã tìm thấy {len(relevant_docs)} tài liệu tham khảo...")
+                print(f"🔍 Đã tìm thấy {len(relevant_docs)} tài liệu tham khảo...")
             else:
-                print("Không tìm thấy thông tin trong Wiki. AI sẽ trả lời bằng kiến thức tự do...")
+                print("🔍 Không tìm thấy thông tin trong Wiki. AI sẽ trả lời bằng kiến thức tự do...")
 
             # 2. Xây dựng Prompt ép AI phải trả lời dựa trên tài liệu
             prompt = f"""Bạn là một trợ lý thông minh quản lý Não bộ số 2 (Wiki) của tôi.
@@ -92,28 +88,23 @@ YÊU CẦU:
 3. Trả lời bằng tiếng Việt, ngắn gọn, súc tích.
 """
 
-            # 3. Gọi Gemini và hiển thị dạng Streaming (chữ chạy ra từ từ)
-            print("AI: ", end="", flush=True)
-            
-            # Sử dụng hàm generate_content_stream của thư viện mới
-            response_stream = client.models.generate_content_stream(
+            # 3. Gọi Ollama và hiển thị dạng Streaming (chữ chạy ra từ từ)
+            print("🤖 Não bộ số 2: ", end="", flush=True)
+            stream = ollama.chat(
                 model=MODEL,
-                contents=prompt,
+                messages=[{'role': 'user', 'content': prompt}],
+                stream=True,
             )
 
-            # In từng đoạn chữ (chunk) ngay khi AI vừa suy nghĩ ra
-            for chunk in response_stream:
-                if chunk.text:
-                    print(chunk.text, end='', flush=True)
+            for chunk in stream:
+                print(chunk['message']['content'], end='', flush=True)
             print("\n")
 
         except KeyboardInterrupt:
             print("\nTạm biệt!")
             break
-        except errors.APIError as e:
-            print(f"\nLỗi API Gemini: {e.message}")
         except Exception as e:
-            print(f"\nLỗi hệ thống: {e}")
+            print(f"\n❌ Lỗi: {e}")
 
 if __name__ == "__main__":
     main()
