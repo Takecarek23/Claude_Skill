@@ -1,0 +1,13 @@
+# Core AI / LLM
+google-genai
+python-dotenv
+
+# PDF Parsing
+pymupdf
+pymupdf4llm
+
+# Chunking
+langchain-text-splitters
+
+# Vietnamese text processing
+unidecode
