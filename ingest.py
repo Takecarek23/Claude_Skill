@@ -6,10 +6,7 @@ import pymupdf4llm
 from datetime import datetime
 import shutil
 
-# Thư viện môi trường và Gemini
 from dotenv import load_dotenv
-from google import genai
-from google.genai import errors
 
 # Module chunking nội bộ
 from chunker import chunk_markdown, ChunkResult
@@ -18,17 +15,63 @@ from chunker import chunk_markdown, ChunkResult
 
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-if not API_KEY:
-    print("Lỗi: Không tìm thấy GEMINI_API_KEY. Hãy kiểm tra lại file .env!")
-    sys.exit(1)
+PROVIDER = os.getenv("MODEL_PROVIDER", "gemini").strip().lower()
+MODEL_NAME = os.getenv("MODEL_NAME", "gemini-2.5-flash-lite")
 
-client = genai.Client(api_key=API_KEY)
-
-MODEL_NAME  = "gemini-2.5-flash-lite"
-RAW_DIR     = Path("raw")
-WIKI_DIR    = Path("wiki") / "concepts"
+RAW_DIR      = Path("raw")
+WIKI_DIR     = Path("wiki") / "concepts"
 RAW_DONE_DIR = Path("raw_done")
+
+
+class LLMError(RuntimeError):
+    def __init__(self, message, code=None):
+        super().__init__(message)
+        self.message = message
+        self.code = code
+
+
+# ═══════════════════════════ #ifdef GEMINI ═══════════════════════════════
+if PROVIDER == "gemini":
+    from google import genai
+    from google.genai import errors as genai_errors
+
+    API_KEY = os.getenv("GEMINI_API_KEY")
+    if not API_KEY:
+        print("Lỗi: MODEL_PROVIDER=gemini nhưng không tìm thấy GEMINI_API_KEY. Hãy thêm vào .env!")
+        sys.exit(1)
+
+    _client = genai.Client(api_key=API_KEY)
+
+    def generate(prompt: str) -> str:
+        try:
+            response = _client.models.generate_content(model=MODEL_NAME, contents=prompt)
+            return response.text or ""
+        except genai_errors.APIError as e:
+            raise LLMError(e.message, code=getattr(e, "code", None)) from e
+
+
+# ═══════════════════════════ #ifdef OLLAMA ════════════════════════════════
+elif PROVIDER == "ollama":
+    import requests
+
+    OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+
+    def generate(prompt: str) -> str:
+        try:
+            resp = requests.post(
+                f"{OLLAMA_HOST}/api/generate",
+                json={"model": MODEL_NAME, "prompt": prompt, "stream": False},
+                timeout=600,
+            )
+            resp.raise_for_status()
+            return resp.json().get("response", "")
+        except requests.RequestException as e:
+            raise LLMError(f"Không gọi được Ollama tại {OLLAMA_HOST}: {e}") from e
+
+
+else:
+    print(f"Lỗi: MODEL_PROVIDER='{PROVIDER}' không hợp lệ. Chỉ chấp nhận 'gemini' hoặc 'ollama'.")
+    sys.exit(1)
 
 
 # ─── ĐỌC FILE PDF ────────────────────────────────────────────────────────────
@@ -54,7 +97,7 @@ def load_skill() -> str:
 
 def build_prompt(skill: str, file_name: str, chapter: str, section: str, content: str) -> str:
     """
-    Xây dựng prompt cho Gemini.
+    Xây dựng prompt cho LLM.
 
     - Không còn yêu cầu LLM sinh tên file (đã được chunker.py xử lý tự động).
     - Truyền ngữ cảnh Chương/Mục vào để LLM biết mình đang tổng hợp phần nào.
@@ -131,7 +174,7 @@ def update_log(processed: list[dict]):
 # ─── MAIN ────────────────────────────────────────────────────────────────────
 
 def main():
-    print(f"  Model: {MODEL_NAME}\n")
+    print(f"  Provider: {PROVIDER} | Model: {MODEL_NAME}\n")
 
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DONE_DIR.mkdir(parents=True, exist_ok=True)
@@ -139,14 +182,15 @@ def main():
     skill = load_skill()
     print("✅ Đã load SKILL.md\n" if skill else "⚠️  Không tìm thấy SKILL.md\n")
 
-    # Chỉ đọc file PDF
-    files = [f for f in RAW_DIR.rglob("*") if f.is_file() and f.suffix.lower() == ".pdf"]
+    # Đọc file PDF, Markdown (.md) và Text thuần (.txt) đã có sẵn
+    SUPPORTED_EXTS = {".pdf", ".md", ".txt"}
+    files = [f for f in RAW_DIR.rglob("*") if f.is_file() and f.suffix.lower() in SUPPORTED_EXTS]
 
     if not files:
-        print("❌ Không tìm thấy file PDF nào trong raw/")
+        print("❌ Không tìm thấy file PDF, Markdown hoặc Text nào trong raw/")
         return
 
-    print(f"📂 Tìm thấy {len(files)} file PDF:\n")
+    print(f"📂 Tìm thấy {len(files)} file (PDF/Markdown/Text):\n")
     for f in files:
         print(f"   - {f.relative_to(RAW_DIR)}")
     print()
@@ -158,9 +202,14 @@ def main():
         print(f"{'─'*50}")
         print(f"📄 Xử lý: {file.name}")
 
-        # Bước 1: Parse PDF -> Markdown
-        print("   [1/3] Đang parse PDF sang Markdown...")
-        markdown_text = read_pdf_as_markdown(file)
+        # Bước 1: Lấy nội dung Markdown — parse từ PDF, hoặc đọc thẳng nếu đã là .md
+        if file.suffix.lower() == ".pdf":
+            print("   [1/3] Đang parse PDF sang Markdown...")
+            markdown_text = read_pdf_as_markdown(file)
+        else:
+            print("   [1/3] File đã là Markdown, đọc trực tiếp...")
+            markdown_text = file.read_text(encoding="utf-8")
+
         if not markdown_text.strip():
             print("File rỗng hoặc không có nội dung, bỏ qua.\n")
             processed_log.append({"source": file.name, "ok": False})
@@ -168,7 +217,7 @@ def main():
 
         # Bước 2: Chunking theo cấu trúc Markdown
         print("   [2/3] Đang chia chunk theo cấu trúc tài liệu...")
-        chunks: list[ChunkResult] = chunk_markdown(markdown_text)
+        chunks: list[ChunkResult] = chunk_markdown(markdown_text, source_name=file.stem)
         print(f"   → Chia được {len(chunks)} chunk\n")
 
         if not chunks:
@@ -185,8 +234,8 @@ def main():
             print(f"            → {chunk.file_name}")
         print()
 
-        # Bước 3: Gửi từng chunk cho Gemini, lưu kết quả
-        print("   [3/3] Đang gọi Gemini và lưu wiki...")
+        # Bước 3: Gửi từng chunk cho LLM, lưu kết quả
+        print("   [3/3] Đang gọi LLM và lưu wiki...")
         saved_path = None
         max_retries = 6
 
@@ -196,13 +245,9 @@ def main():
 
             for attempt in range(max_retries):
                 try:
-                    response = client.models.generate_content(
-                        model=MODEL_NAME,
-                        contents=prompt,
-                    )
-                    raw_output = response.text
+                    raw_output = generate(prompt)
                     break
-                except errors.APIError as e:
+                except LLMError as e:
                     if e.code == 429:
                         wait_time = 5 * (2 ** attempt)
                         print(f"   ⚠️  Rate limit (429). Đợi {wait_time}s... (Lần {attempt+1}/{max_retries})")
@@ -222,7 +267,9 @@ def main():
             if chunk.file_name not in created_pages:
                 created_pages.append(chunk.file_name)
 
-            time.sleep(3)
+            # Ollama chạy local không cần giới hạn tốc độ; Gemini vẫn giữ độ trễ nhỏ để tránh 429
+            if PROVIDER == "gemini":
+                time.sleep(3)
 
         processed_log.append({
             "source": file.name,

@@ -1,20 +1,24 @@
 {
   "main": {
-    "id": "898a707b22fe878f",
+    "id": "1fe3decf6c9e04a5",
     "type": "split",
     "children": [
       {
-        "id": "ce7adfd60045bfef",
+        "id": "1db28138a5e3cc58",
         "type": "tabs",
         "children": [
           {
-            "id": "b8c52f34c4df6c21",
+            "id": "00131fc8d1802d5a",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam"
             }
           }
         ]
@@ -23,15 +27,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "f24ae6fd38fbfceb",
+    "id": "5bdaef5aa282b195",
     "type": "split",
     "children": [
       {
-        "id": "968487485e6b8944",
+        "id": "c205e2232e0b7727",
         "type": "tabs",
         "children": [
           {
-            "id": "f925be8904c4988b",
+            "id": "571bdc70bcac55ec",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -44,7 +48,7 @@
             }
           },
           {
-            "id": "30461ebc7632449d",
+            "id": "08fed680743e8fe2",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -61,7 +65,7 @@
             }
           },
           {
-            "id": "c6d157cadc6aeab9",
+            "id": "4af6ebccfe872d8f",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -77,19 +81,20 @@
     "width": 300
   },
   "right": {
-    "id": "fb66c576e405dddb",
+    "id": "90568708e247b920",
     "type": "split",
     "children": [
       {
-        "id": "9ea97d63e9d08e56",
+        "id": "c05675a2fdb21f05",
         "type": "tabs",
         "children": [
           {
-            "id": "5159d31fc5ad0fef",
+            "id": "824b6961e702190b",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
+                "file": "ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -99,24 +104,25 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks"
+              "title": "Backlinks for ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam"
             }
           },
           {
-            "id": "14ede4c4d768ffd6",
+            "id": "24d48e15053dae80",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links"
+              "title": "Outgoing links from ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam"
             }
           },
           {
-            "id": "c7c794328e0f7634",
+            "id": "e45b6192e0e57b85",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -131,7 +137,7 @@
             }
           },
           {
-            "id": "a69c50c2be44ed32",
+            "id": "742d25264b404f3a",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -145,17 +151,18 @@
             }
           },
           {
-            "id": "0ff2318c87ad32fc",
+            "id": "8e8a9574d26b8523",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
+                "file": "ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline"
+              "title": "Outline of ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam"
             }
           }
         ]
@@ -176,6 +183,15 @@
       "bases:Create new base": false
     }
   },
-  "active": "b8c52f34c4df6c21",
-  "lastOpenFiles": []
+  "active": "00131fc8d1802d5a",
+  "lastOpenFiles": [
+    "Prompt Engineering.md",
+    "ch01introduction--chuong-1-tong-quan-ve-ai-agent--16-cac-khai-niem-cot-loi-can-nam.md",
+    "ch02foundations--chuong-2-nen-tang-ky-thuat--23-prompt-engineering-cho-agent.md",
+    "ch03frameworks--chuong-3-frameworks-tools--31-ban-do-he-sinh-thai-frameworks.md",
+    "ch03frameworks--chuong-3-frameworks-tools--32-langchain---framework-nen-tang.md",
+    "Make.md",
+    "ch03frameworks--chuong-3-frameworks-tools--37-so-sanh-va-lua-chon-framework.md",
+    "ch01introduction--chuong-1-tong-quan-ve-ai-agent--15-kien-truc-tong-quat-cua-mot-llm-based-agent.md"
+  ]
 }

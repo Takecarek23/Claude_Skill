@@ -28,3 +28,15 @@
 -  ch02_foundations.txt → wiki/subjects/ai-agent-foundations.md
 -  ch03_frameworks.txt → wiki/subjects/llm-framework-selection.md
 -  ch04_advanced.txt → wiki/subjects/ky-thuat-nang-cao-llm-agents.md
+
+## 2026-07-17 09:34
+- ✅ ch01_introduction.txt → wiki/concepts/unknown--intro.md
+- ✅ ch02_foundations.txt → wiki/concepts/unknown--intro.md
+- ✅ ch03_frameworks.txt → wiki/concepts/unknown--intro.md
+- ✅ ch04_advanced.txt → wiki/concepts/412-reflexion--intro.md
+
+## 2026-07-17 10:55
+- ✅ ch01_introduction.txt → wiki/concepts/ch01introduction--chuong-1-tong-quan-ve-ai-agent--17-tom-tat-chuong.md
+- ✅ ch02_foundations.txt → wiki/concepts/ch02foundations--chuong-2-nen-tang-ky-thuat--27-tom-tat-chuong.md
+- ✅ ch03_frameworks.txt → wiki/concepts/ch03frameworks--chuong-3-frameworks-tools--39-tom-tat-chuong.md
+- ✅ ch04_advanced.txt → wiki/concepts/ch04advanced--chuong-4-ky-thuat-nang-cao--48-tom-tat-chuong.md
