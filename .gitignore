@@ -4,3 +4,5 @@
 # (Tùy chọn) Bỏ qua các file rác của Python
 __pycache__/
 *.pyc
+
+.obsidian
