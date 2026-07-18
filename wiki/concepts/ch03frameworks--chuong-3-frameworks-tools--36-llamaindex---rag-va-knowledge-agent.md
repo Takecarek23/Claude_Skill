@@ -1,14 +1,15 @@
-# 3.6 LlamaIndex – RAG và Knowledge Agent
+# LlamaIndex - RAG và Knowledge Agent
 
 Chuyên về xây dựng hệ thống RAG và agent tương tác với dữ liệu.
 
-## Điểm mạnh
-- Data connectors: tải dữ liệu từ 100+ nguồn (PDF, web, DB, API)
-- Advanced RAG   : chunk strategy, reranking, hybrid search
-- Query engines  : trả lời câu hỏi về dữ liệu phức tạp
+## 3.6 Điểm mạnh
+- **Data connectors**: tải dữ liệu từ 100+ nguồn (PDF, web, DB, API)
+- **Advanced RAG**: chunk strategy, reranking, hybrid search
+- **Query engines**: trả lời câu hỏi về dữ liệu phức tạp
 
 ## Ví dụ: Agent trả lời câu hỏi từ tài liệu
-```markdown
+
+```python
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
 from llama_index.core.agent import ReActAgent
 from llama_index.core.tools import QueryEngineTool  
@@ -28,10 +29,10 @@ agent = ReActAgent.from_tools([doc_tool], llm=llm, verbose=True)
 response = agent.chat("Chính sách nghỉ phép năm 2025 là gì?")
 ```
 
-[[LlamaIndex]] là một hệ thống RAG giúp xây dựng và tương tác với dữ liệu. Nó cung cấp các công cụ nâng cao như Data connectors, Advanced RAG và Query engines.
+[[LlamaIndex]] là một công cụ hỗ trợ xây dựng hệ thống RAG và agent tương tác với dữ liệu.
 
-[[RAG]] là một loại máy học có thể tìm kiếm thông tin trong các nguồn khác nhau như PDF, web, DB, API. [[LlamaIndex]] sử dụng công nghệ này để tạo ra một hệ thống tìm kiếm tự động hóa.
+[[RAG]] (Reactive Agent Framework) là một framework để tạo ra cácagent tương tác với dữ liệu, cho phép các ứng dụng tương tác với dữ liệu phức tạp một cách linh hoạt.
 
-[[Knowledge Agent]] là một loại agent được thiết kế để tương tác với dữ liệu và trả lời câu hỏi của người dùng. [[LlamaIndex]] cung cấp công cụ xây dựng Knowledge Agent giúp người dùng tạo ra các agent có thể trả lời câu hỏi về dữ liệu phức tạp.
+[[Query Engine]] là một công cụ giúp trả lời câu hỏi về dữ liệu phức tạp, cho phép các ứng dụng tìm kiếm và trả lời câu hỏi về dữ liệu một cách nhanh chóng và hiệu quả.
 
-[[Data Connectors]] là một phần quan trọng của [[LlamaIndex]]. Nó cung cấp khả năng tải dữ liệu từ nhiều nguồn khác nhau, giúp người dùng dễ dàng tích hợp dữ liệu vào hệ thống.
+[[Data Connectors]] là các công cụ hỗ trợ tải dữ liệu từ nhiều nguồn khác nhau (PDF, web, DB, API), cho phép các ứng dụng tích hợp dữ liệu từ nhiều nguồn vào hệ thống RAG.

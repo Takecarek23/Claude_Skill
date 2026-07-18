@@ -1,7 +1,9 @@
 # Wiki Index
 
-*Cập nhật lần cuối: 2026-07-17 10:55*
+*Cập nhật lần cuối: 2026-07-18 07:35*
 
+- [[concepts/Make]]
+- [[concepts/Prompt Engineering]]
 - [[concepts/ch01introduction--chuong-1-tong-quan-ve-ai-agent--11-ai-agent-la-gi]]
 - [[concepts/ch01introduction--chuong-1-tong-quan-ve-ai-agent--12-phan-loai-ai-agent]]
 - [[concepts/ch01introduction--chuong-1-tong-quan-ve-ai-agent--13-vi-sao-ai-agent-dang-bung-no]]

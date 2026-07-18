@@ -4,7 +4,9 @@ chunker.py
 Chịu trách nhiệm toàn bộ logic chia đoạn (chunking) văn bản Markdown.
 
 Luồng hoạt động:
-  1. Nhận chuỗi Markdown đã được parse từ PDF (bởi pymupdf4llm).
+  1. Nhận chuỗi Markdown THẬT (đã parse từ PDF bởi pymupdf4llm, hoặc đã được
+     chuẩn hóa sẵn từ .txt bằng bước tiền xử lý riêng — xem convert sang .md
+     trước khi ingest nếu tài liệu gốc không dùng "#"/"##").
   2. Dùng MarkdownHeaderTextSplitter để cắt tại thẻ # (Chương) và ## (Mục).
      - Các mục nhỏ ### sẽ KHÔNG bị cắt, nằm trọn vẹn trong chunk của ##.
   3. Với mỗi chunk, trích xuất metadata (Chapter, Section) và tự động sinh tên file.
@@ -25,7 +27,7 @@ class ChunkResult:
     content: str        # Nội dung văn bản của chunk
     chapter: str        # Tên chương (từ thẻ #)
     section: str        # Tên mục (từ thẻ ##), rỗng nếu là phần giới thiệu chương
-    file_name: str      # Tên file đã được chuẩn hóa, VD: "chuong-1--1-1-ai-agent-la-gi.md"
+    file_name: str      # Tên file đã được chuẩn hóa, VD: "nguon--chuong-1--1-1-ai-agent-la-gi.md"
 
 
 # ─── HELPERS ─────────────────────────────────────────────────────────────────
@@ -33,7 +35,7 @@ class ChunkResult:
 def _slugify(text: str) -> str:
     """
     Chuyển đổi chuỗi tiếng Việt thành dạng URL-friendly (slug).
-    
+
     VD: "CHƯƠNG 1: Tổng quan về AI Agent" -> "chuong-1-tong-quan-ve-ai-agent"
     """
     if not text:
@@ -64,8 +66,8 @@ def _build_file_name(chapter: str, section: str, source_slug: str = "") -> str:
     (VD đều là "CHƯƠNG 1") sẽ KHÔNG sinh ra cùng 1 tên file rồi ghi đè lên nhau.
 
     VD:
-      source_slug="giao-trinh-ai", chapter="CHƯƠNG 1: TỔNG QUAN VỀ AI AGENT", section="1.1 AI Agent là gì?"
-      -> "giao-trinh-ai--chuong-1-tong-quan-ve-ai-agent--1-1-ai-agent-la-gi.md"
+      source_slug="ch01-introduction", chapter="CHƯƠNG 1: TỔNG QUAN VỀ AI AGENT", section="1.1 AI Agent là gì?"
+      -> "ch01-introduction--chuong-1-tong-quan-ve-ai-agent--1-1-ai-agent-la-gi.md"
     """
     chapter_slug = _slugify(chapter)
     section_slug = _slugify(section) if section else "intro"
@@ -74,59 +76,13 @@ def _build_file_name(chapter: str, section: str, source_slug: str = "") -> str:
     return "--".join(parts) + ".md"
 
 
-# ─── CHUẨN HÓA VỀ MARKDOWN THẬT ──────────────────────────────────────────────
-# Nhiều tài liệu nguồn (.txt) không dùng cú pháp Markdown "#"/"##" mà dùng
-# banner "====" cho chương và gạch chân "----" cho mục, VD:
-#
-#   ================================================================
-#   CHƯƠNG 4: KỸ THUẬT NÂNG CAO
-#   Lộ trình học AI Agent – Tài liệu nghiên cứu
-#   ================================================================
-#
-#   4.1 Advanced Reasoning Patterns
-#   ---------------------------------
-#
-# MarkdownHeaderTextSplitter không nhận diện được các định dạng này, nên cần
-# chuyển chúng thành "# ..." / "## ..." thật trước khi đưa vào splitter.
-# Việc này an toàn với Markdown đã hợp lệ sẵn (từ PDF) vì pattern match rất
-# đặc thù (banner "====" hoặc heading đánh số "x.y" có gạch chân "----").
-
-# Khối banner nằm giữa 2 dòng "====...": dùng cho tiêu đề CHƯƠNG
-_CHAPTER_BANNER_RE = re.compile(r"^=+[ \t]*\n(.*?)\n=+[ \t]*\n", re.MULTILINE | re.DOTALL)
-
-# Dòng "x.y ... " hoặc "x.y.z ..." theo sau bởi gạch chân "----": dùng cho tiêu đề MỤC
-_SECTION_UNDERLINE_RE = re.compile(
-    r"^(?P<title>\d+(?:\.\d+)+[ \t]+[^\n]+)\n-{3,}[ \t]*\n",
-    re.MULTILINE,
-)
-
-
-def _normalize_chapter_banners(text: str) -> str:
-    def repl(match: re.Match) -> str:
-        block_lines = [ln.strip() for ln in match.group(1).splitlines() if ln.strip()]
-        if not block_lines:
-            return ""
-        # Banner kiểu "Chuyển sang Chương N: ..." chỉ là dòng chuyển tiếp cuối
-        # chương (không phải tiêu đề chương thật) -> bỏ, không tạo chunk rỗng.
-        if any(ln.lower().startswith("chuyển sang") for ln in block_lines):
-            return ""
-        title = next((ln for ln in block_lines if "chương" in ln.lower()), block_lines[0])
-        return f"# {title}\n\n"
-
-    return _CHAPTER_BANNER_RE.sub(repl, text)
-
-
-def _normalize_section_underlines(text: str) -> str:
-    def repl(match: re.Match) -> str:
-        return f"## {match.group('title').strip()}\n\n"
-
-    return _SECTION_UNDERLINE_RE.sub(repl, text)
-
-
-# Dòng '#' có thụt lề (comment Python trong ví dụ code không bọc ```fence)
-# rất dễ bị MarkdownHeaderTextSplitter hiểu nhầm là heading, vì thư viện
-# này strip khoảng trắng đầu dòng trước khi kiểm tra ký tự '#'. Cần "che"
-# các dòng này trước khi chia, và khôi phục lại '#' sau khi đã có chunk.
+# ─── BẢO VỆ COMMENT CODE '#' THỤT LỀ ─────────────────────────────────────────
+# Nhiều tài liệu có ví dụ code không bọc dấu ```fence, chỉ thụt lề bằng
+# khoảng trắng (VD: "        # implement thực tế ở đây"). Thư viện
+# MarkdownHeaderTextSplitter tự strip khoảng trắng đầu dòng trước khi kiểm
+# tra ký tự '#', nên các dòng comment này rất dễ bị hiểu nhầm là heading mới
+# -> sinh "chương ảo". Cần "che" các dòng này trước khi chia, và khôi phục
+# lại '#' sau khi đã có chunk.
 _INDENTED_HASH_RE = re.compile(r"^([ \t]+)#", re.MULTILINE)
 # Lưu ý: MarkdownHeaderTextSplitter lọc bỏ ký tự non-printable trước khi so khớp
 # header (str.isprintable()), nên sentinel PHẢI là ký tự printable — không dùng
@@ -140,15 +96,6 @@ def _protect_code_comments(text: str) -> str:
 
 def _restore_code_comments(text: str) -> str:
     return text.replace(_HASH_SENTINEL + "#", "#")
-
-
-def _normalize_to_markdown(text: str) -> str:
-    """Chuyển banner '====' và gạch chân '----' thành heading '#'/'##' thật,
-    đồng thời che các dòng '#' thụt lề (comment code) khỏi bị hiểu nhầm là heading."""
-    text = _normalize_chapter_banners(text)
-    text = _normalize_section_underlines(text)
-    text = _protect_code_comments(text)
-    return text
 
 
 # ─── MAIN CHUNKING FUNCTION ──────────────────────────────────────────────────
@@ -167,18 +114,18 @@ _SPLITTER = MarkdownHeaderTextSplitter(
 
 def chunk_markdown(markdown_text: str, source_name: str = "") -> list[ChunkResult]:
     """
-    Nhận chuỗi Markdown và trả về danh sách các ChunkResult.
+    Nhận chuỗi Markdown THẬT và trả về danh sách các ChunkResult.
 
     Args:
-        markdown_text: Nội dung Markdown đã parse từ PDF (hoặc đọc thẳng từ .md).
+        markdown_text: Nội dung Markdown hợp lệ (dùng "#"/"##" thật).
         source_name: Tên file nguồn (VD: file.stem). Được gắn vào đầu tên file
             wiki để 2 tài liệu khác nhau không bị đụng tên rồi ghi đè lên nhau.
 
     Returns:
         Danh sách ChunkResult, mỗi phần tử là một đơn vị kiến thức riêng biệt.
     """
-    normalized_text = _normalize_to_markdown(markdown_text)
-    raw_chunks = _SPLITTER.split_text(normalized_text)
+    protected_text = _protect_code_comments(markdown_text)
+    raw_chunks = _SPLITTER.split_text(protected_text)
     source_slug = _slugify(source_name) if source_name else ""
 
     results = []

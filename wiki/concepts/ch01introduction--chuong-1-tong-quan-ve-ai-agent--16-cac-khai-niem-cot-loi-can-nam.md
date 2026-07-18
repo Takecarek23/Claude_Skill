@@ -1,33 +1,32 @@
-# wiki
+# 1.6 Các Khái Niệm Cốt Lõi Cần Nhập
 
-## 1.6 Các khái niệm cốt lõi cần nắm
+## Prompt Engineering
 
-(1) **Prompt Engineering**: thiết kế prompt hiệu quả cho agent
-Thiết kế prompt giúp agent hiểu rõ yêu cầu và đưa ra phản hồi chính xác.
+Thiết kế prompt hiệu quả cho agent là một khái niệm quan trọng trong lập trình trí tuệ nhân tạo (AI). Prompt engineering giúp cho người dùng có thể đưa ra yêu cầu cụ thể cho agent, từ đóagent có thể trả lời chính xác và hữu ích.
 
-(2) **Tool Calling**: cho phép LLM gọi hàm/API bên ngoài
-Tool Calling là khả năng gọi các hàm hoặc API bên ngoài để thực hiện các hành động cụ thể.
+### Tool Calling
 
-(3) **Memory Management**: quản lý ngữ cảnh ngắn/dài hạn
-Quản lý memory giúp agent nhớ giữ thông tin trong thời gian dài và sử dụng hiệu quả.
+Tool calling là một kỹ thuật được sử dụng để cho phép LLM gọi hàm/API bên ngoài. Điều này cho phép người dùng có thể mở rộng khả năng của agent bằng cách kết nối với các công cụ và API khác.
 
-(4) **Planning & Reasoning**: CoT, ReAct, Tree-of-Thoughts
-Phân tích và lập kế hoạch là khả năng suy nghĩ logic để đưa ra quyết định.
+### Memory Management
 
-(5) **Evaluation**: đánh giá chất lượng agent
-Đánh giá chất lượng giúp xác định mức độ hiệu quả của agent.
+Memory management là một khái niệm quan trọng trong việc quản lý ngữ cảnh ngắn/dài hạn. Nó giúp cho người dùng có thể lưu trữ và truy cập thông tin một cách hiệu quả.
 
-(6) **Safety & Alignment**: kiểm soát hành vi agent
-Kiểm soát hành vi giúp đảm bảo agent hoạt động một cách an toàn và đúng hướng.
+### Planning & Reasoning
 
-[[Prompt Engineering]] là một khái niệm quan trọng trong việc thiết kế agent, giúp cho agent hiểu rõ yêu cầu và đưa ra phản hồi chính xác.
+Planning & reasoning là một khái niệm quan trọng trong việc thực hiện các hoạt động logic và quyết định. Nó giúp cho người dùng có thể đưa ra quyết định sáng suốt và có ý nghĩa.
 
- [[Tool Calling]] là khả năng gọi các hàm hoặc API bên ngoài để thực hiện các hành động cụ thể, giúp cho agent có thể tương tác với thế giới bên ngoài.
+### Evaluation
 
-[[Memory Management]] là quản lý ngữ cảnh ngắn/dài hạn, giúp cho agent nhớ giữ thông tin trong thời gian dài và sử dụng hiệu quả.
+Evaluation là một khái niệm quan trọng trong việc đánh giá chất lượng agent. Nó giúp cho người dùng có thể đo lường hiệu suất của agent và điều chỉnh nó để đạt được kết quả tốt hơn.
 
- [[Planning & Reasoning]] là phân tích và lập kế hoạch, giúp cho agent suy nghĩ logic để đưa ra quyết định.
+### Safety & Alignment
 
- [[Evaluation]] là đánh giá chất lượng, giúp xác định mức độ hiệu quả của agent.
+Safety & alignment là một khái niệm quan trọng trong việc kiểm soát hành vi agent. Nó giúp cho người dùng có thể đảm bảo rằng agent hoạt động an toàn và đúng đắn.
 
-[[Safety & Alignment]] là kiểm soát hành vi, giúp đảm bảo agent hoạt động một cách an toàn và đúng hướng.
+- [[Prompt Engineering]] là một kỹ thuật được sử dụng để thiết kế prompt hiệu quả cho agent.
+- [[Tool Calling]] cho phép LLM gọi hàm/API bên ngoài.
+- [[Memory Management]] là một khái niệm quan trọng trong việc quản lý ngữ cảnh ngắn/dài hạn.
+- [[Planning & Reasoning]] giúp cho người dùng có thể đưa ra quyết định sáng suốt và có ý nghĩa.
+- [[Evaluation]] giúp cho người dùng có thể đo lường hiệu suất của agent.
+- [[Safety & Alignment]] đảm bảo rằng agent hoạt động an toàn và đúng đắn.

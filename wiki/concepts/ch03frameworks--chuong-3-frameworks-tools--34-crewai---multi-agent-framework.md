@@ -28,7 +28,7 @@ agent=researcher,
 expected_output="Báo cáo tóm tắt dạng markdown"
 )  
 task2 = Task(
-description="Phân tích tiềm năng của từngstartup",
+description="Phân tích tiềm năng của từng startup",
 agent=analyst,
 expected_output="Ma trận so sánh và top 3 khuyến nghị"
 )  

@@ -1,47 +1,30 @@
 # wiki
 
-## Mức 1 (quan trọng nhất)
+## Khái niệm và Mục đích
 
-### ReAct, CoT nâng cao
+wiki là một công cụ quản lý kiến thức dựa trên trí tuệ nhân tạo (LLM) được sử dụng để xây dựng và duy trì một cơ sở kiến thức persistent. Wiki hoạt động dựa trên Karpathy's LLM Wiki pattern, trong đó các nguồn gốc (file / URL / văn bản đã dán) là không thay đổi, và LLM sở hữu toàn bộ lớp `wiki/`.
 
-ReAct là một kỹ thuật nâng cao cho React, giúp cải thiện hiệu suất và độ chính xác của ứng dụng. CoT (Contrastive Training) là một phương pháp học hỏi siêu nhân thông minh (supervised learning) được áp dụng để cải thiện khả năng trả lời câu hỏi của mô hình.
+## Các Operation
 
-### Advanced RAG
+Các operation sau được hỗ trợ:
 
-Advanced RAG (Reactive Aggregate Gradient) là một kỹ thuật nâng cao cho RAG (Reactive Aggregate Graph), giúp cải thiện hiệu suất và độ chính xác của mô hình. RAG là một phương pháp học hỏi siêu nhân thông minh (supervised learning) được áp dụng để cải thiện khả năng trả lời câu hỏi của mô hình.
+- **bootstrap**: Tạo một wiki mới từ đầu
+- **ingest**: Thêm một nguồn gốc vào wiki
+- **query**: Trả lời câu hỏi từ wiki, có thể trả lời từ file
+- **lint**: Kiểm tra sức khỏe của wiki (vệ sinh, không còn liên kết bị hỏng)
+- **update**: Vận động lại các trang khi nguồn gốc thay đổi
 
-### Agent safety basics
+## Khái niệm và Mục đích
 
-Agent safety basics là một chủ đề quan trọng trong việc phát triển hệ thống tự động hóa (autonomous systems). Prompt injection và guardrails là hai kỹ thuật giúp đảm bảo an toàn cho hệ thống.
+- **raw/ là vô cùng không thay đổi** — LLM đọc chỉ, không làm thay đổi
+- LLM **chỉ sở hữu toàn bộ`wiki/`** — tạo ra, cập nhật, liên kết cựu
+- Tất cả đầu vào (file / URL / văn bản đã dán) sẽ được **lưu trữ ở `raw/`** trước khi xử lý
+- Cross-links sử dụng **Obsidian wikilink format**: `[[page-name]]` hoặc `[[page-name|Display Text]]`
+- `index.md là hub điều hướng` — được cập nhật sau mỗi ingest/update
+- `log.md là file ghi lại` — các giao dịch được ghi ở đầu dòng trước khi đánh dấu `## [YYYY-MM-DD] <op> | <title>`
+- `SCHEMA.md` định nghĩa các quy định chung của wiki — đọc vào đầu phiên làm việc nếu có
 
-### Observability và tracing
+== References ==
 
-Observability và tracing là những khái niệm quan trọng trong việc phát triển hệ thống tự động hóa (autonomous systems). Chúng giúp chúng ta hiểu rõ hơn về hoạt động của hệ thống và có thể điều chỉnh nó để cải thiện hiệu suất.
-
-## Mức 2 (sau khi có project thực tế)
-
-### Multi-agent coordination
-
-Multi-agent coordination là một kỹ thuật giúp các hệ thống tự động hóa phối hợp với nhau để đạt được mục tiêu chung. Chúng là một phần quan trọng của việc phát triển hệ thống tự động hóa phức tạp.
-
-### Cost optimization
-
-Cost optimization là một kỹ thuật giúp giảm thiểu chi phí hoạt động của hệ thống. Nó là một phần quan trọng của việc phát triển hệ thống tự động hóa hiệu quả.
-
-### Production deployment
-
-Production deployment là quá trình deploy hệ thống vào môi trường thực tế. Nó là một phần quan trọng của việc phát triển hệ thống tự động hóa và đảm bảo chúng hoạt động tốt trong môi trường thực tế.
-
-## Mức 3 (chuyên sâu / research)
-
-### Tree of Thoughts, Reflexion
-
-Tree of Thoughts, Reflexion là một kỹ thuật giúp cải thiện khả năng trả lời câu hỏi của mô hình. Nó được áp dụng để cải thiện hiệu suất và độ chính xác của mô hình.
-
-### Fine-tuning
-
-Fine-tuning là một kỹ thuật giúp cải thiện khả năng trả lời câu hỏi của mô hình. Nó được áp dụng để cải thiện hiệu suất và độ chính xác của mô hình.
-
-### MCP, Computer Use
-
-MCP (Machine Learning for Computer Programs) là một chủ đề quan trọng trong việc phát triển hệ thống tự động hóa. Computer Use là một kỹ thuật giúp cải thiện khả năng trả lời câu hỏi của mô hình.
+- [[Lưu trữ nguồn gốc]] 
+- [[Quản lý sức khỏe]]

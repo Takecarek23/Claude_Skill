@@ -1,49 +1,64 @@
-# Nền tảng Python cần thiết cho AI Agent
+# Nền tảng Python cần thiết cho Agent AI
 
-## OOP (Object-Oriented Programming)
+## Khái quát
 
-### Class
-- Class là một loại đối tượng trong OOP.
-- Class có thể kế thừa từ các class khác để tạo ra sự tương thích giữa các đối tượng.
+Python là ngôn ngữ lập trình phổ biến nhất được sử dụng trong sự phát triển của Agent AI. Các kỹ năng cơ bản và thư viện cần thiết được giới thiệu sau đây.
 
-### Kế thừa
-- Kế thừa là quá trình tạo ra một class mới dựa trên class trước đó.
-- Class con có thể thay đổi hoặc bổ sung tính chất của class cha.
+### 2.1.1 Python cơ bản (bắt buộc)
 
-### Decorator
-- Decorator là một loại lớp được sử dụng để thay thế hoặc bổ sung tính chất của một class khác.
-- Decorator thường được sử dụng trong việc xác định thời gian thực hiện một chức năng.
+#### OOP
 
-### Dataclass
-- Dataclass là một loại class được tạo ra để chỉ chứa các thuộc tính và không có logic hoạt động.
-- Dataclass giúp giảm thiểu sự phức tạp khi làm việc với các lớp có nhiều thuộc tính.
+- **Kế thừa**: `class Child(BaseClass):`
+- **Decorator**: `@decorator_name`
+- **Dataclass**: `from dataclasses import dataclass @dataclass`
+- **Async/await**
 
-## Async/await (Asynchronous Programming)
+#### Async/await
 
-### asyncio
-- asyncio là một thư viện Python giúp thực hiện lập trình bất đồng bộ.
-- asyncio cho phép chương trình thực hiện các tác vụ concurrently mà không cần phải sử dụng threads hoặc processes.
+- **asyncio**: `import asyncio from asyncio`
+- **aiohttp**: `import aiohttp from aiohttp`
 
-### aiohttp
-- aiohttp là một thư viện Python giúp thực hiện việc gửi và nhận HTTP requests.
-- aiohttp hỗ trợ cả asynchronous và synchronous requests.
+#### Type hints
 
-## Type hints (Thư viện typing)
+- **typing module**: `from typing import List Dict`
 
-### typing
-- typing là một thư viện Python giúp định nghĩa các kiểu dữ liệu và các lớp có thể được sử dụng trong chương trình.
-- typing cho phép chúng ta xác định rõ ràng các kiểu dữ liệu mà một biến hoặc một hàm cần phải thực hiện.
+#### Environment management
 
-### Environment management (Quản lý môi trường)
+- **venv**: `python -m venv myenv` 
+- **dotenv**: `load_dotenv()` 
+- **quản lý secrets**: `secrets.token_urlsafe(size=16)` 
 
-### venv
-- venv là một thư viện Python giúp tạo ra một môi trường làm việc riêng biệt cho chương trình của mình.
-- venv giúp phân biệt giữa các môi trường làm việc khác nhau và tránh sự ảnh hưởng đến nhau.
+### 2.1.2 Thư viện cần thiết
 
-### dotenv
-- dotenv là một thư viện Python giúp đọc và xử lý các thông tin môi trường từ file .env.
-- dotenv giúp chúng ta dễ dàng quản lý các biến môi trường trong chương trình của mình.
+- **requests / httpx** : Gọi API REST
+    ```python
+import requests from 'requests'
+```
 
-### secrets
-- secrets là một thư viện Python giúp mã hóa và xử lý các thông tin nhạy cảm như mật khẩu hoặc token API.
-- secrets giúp đảm bảo an toàn cho các thông tin nhạy cảm trong chương trình của mình.
+- **pydantic** : Validate và parse dữ liệu có cấu trúc
+    ```python
+from pydantic import BaseModel, validator
+```
+
+- **json / yaml**: Xử lý config và output của LLM
+    ```python
+import json from 'json'
+import yaml from 'yaml'
+```
+
+- **logging**: Ghi log hành động của agent
+    ```python
+import logging from 'logging'
+```
+### Ví dụ: Gọi Anthropic API thủ công (không dùng framework)
+
+```python
+import anthropic from 'anthropic';
+client = anthropic.Anthropic(api_key="sk-ant-...") 
+message = client.messages.create(
+model="claude-sonnet-4-6",
+max_tokens=1024,
+messages=[{"role": "user", "content": "Tóm tắt bài báo sau: ..."}]
+)
+print(message.content[0].text);
+```

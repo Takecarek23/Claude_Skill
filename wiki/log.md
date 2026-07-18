@@ -40,3 +40,9 @@
 - ✅ ch02_foundations.txt → wiki/concepts/ch02foundations--chuong-2-nen-tang-ky-thuat--27-tom-tat-chuong.md
 - ✅ ch03_frameworks.txt → wiki/concepts/ch03frameworks--chuong-3-frameworks-tools--39-tom-tat-chuong.md
 - ✅ ch04_advanced.txt → wiki/concepts/ch04advanced--chuong-4-ky-thuat-nang-cao--48-tom-tat-chuong.md
+
+## 2026-07-18 07:35
+- ✅ ch01_introduction.md → wiki/concepts/ch01introduction--chuong-1-tong-quan-ve-ai-agent--17-tom-tat-chuong.md
+- ✅ ch02_foundations.md → wiki/concepts/ch02foundations--chuong-2-nen-tang-ky-thuat--27-tom-tat-chuong.md
+- ✅ ch03_frameworks.md → wiki/concepts/ch03frameworks--chuong-3-frameworks-tools--39-tom-tat-chuong.md
+- ✅ ch04_advanced.md → wiki/concepts/ch04advanced--chuong-4-ky-thuat-nang-cao--48-tom-tat-chuong.md
